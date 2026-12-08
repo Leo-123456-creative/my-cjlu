@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>校历与日历 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="校历与日历栏目提供学期节点示意时间轴与日程卡片，不发布具体日期。本站为非官方展示站点，示意内容请以学校通知为准，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="calendar.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/calendar.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="校历与日历 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="学期节点示意与日程占位，非官方校历，请以学校通知为准。本站为非官方展示站点。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/calendar.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入：首页 › 校历与日历 -->
+    <div id="site-breadcrumb"></div>
+
+    <header class="page-head">
+      <h1>校历与日历</h1>
+      <p class="page-lead">本页只表达学期的先后顺序，不对应任何真实日期。具体安排请以学校通知为准。</p>
+    </header>
+
+    <!-- 1. 示意内容提示 -->
+    <section id="notice" class="page-section" aria-label="非官方校历提示"></section>
+
+    <!-- 2. 学期节点示意时间轴 -->
+    <section id="timeline" class="page-section" aria-label="学期节点示意时间轴"></section>
+
+    <!-- 3. 日程卡片 -->
+    <section id="agenda" class="page-section" aria-label="日程示意卡片"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from '../assets/js/app.js';
+    import { initCalendar } from '../assets/js/calendar.js';
+
+    initPage({
+      activeKey: 'campus',
+      breadcrumb: [
+        { label: '首页', href: '../index.html' },
+        { label: '校历与日历' }
+      ]
+    });
+    initCalendar();
+  </script>
+</body>
+</html>

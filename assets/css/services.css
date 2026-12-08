@@ -1,0 +1,154 @@
+/**
+ * 服务大厅 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 分组卡片 ========== */
+.service-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.service-group {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.service-group h3 {
+  margin: var(--space-0);
+  font-size: var(--fs-lg);
+}
+
+.service-desc {
+  margin-block: var(--space-2) var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.service-cards {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.service-cards .card-link,
+.service-cards .card-static { padding: var(--space-4); }
+
+.service-cards .card-title { font-size: var(--fs-md); }
+
+/* ========== 办事指引占位 ========== */
+.guide-card {
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.guide-card h4 {
+  margin: var(--space-0);
+  font-size: var(--fs-md);
+}
+
+.guide-facts {
+  margin-block-start: var(--space-3);
+}
+
+.guide-facts > div {
+  display: grid;
+  gap: var(--space-1);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-1);
+}
+
+.guide-facts dt {
+  font-size: var(--fs-xs);
+  color: var(--color-primary);
+}
+
+.guide-facts dd {
+  margin: var(--space-0);
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+}
+
+.guide-facts dd.is-pending { color: var(--color-text-muted); }
+
+/* ========== 分组状态表 ========== */
+.service-table {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.service-table caption {
+  margin-block-end: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: start;
+}
+
+.service-details {
+  margin-block-start: var(--space-5);
+  font-size: var(--fs-sm);
+}
+
+.service-details summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.service-details summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.service-details p {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .service-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .service-group { padding: var(--space-4); }
+  .service-table { font-size: var(--fs-xs); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .service-group,
+  .service-cards .card { transition: none; }
+}

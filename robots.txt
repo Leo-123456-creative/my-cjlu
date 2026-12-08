@@ -1,0 +1,9 @@
+# robots.txt · 我的大学（中国计量大学）非官方展示站点
+# TODO(待核)：正式部署域名未定，请上线前将 Sitemap 行替换为真实域名。
+User-agent: *
+Allow: /
+Disallow: /docs/
+
+# 站点为纯静态展示，无登录、无表单采集；以上仅禁止抓取内部文档目录。
+# TODO(待核)：Sitemap 域名占位，确定托管域名后替换为 https://实际域名/sitemap.xml
+Sitemap: https://TODO-待核.example/sitemap.xml

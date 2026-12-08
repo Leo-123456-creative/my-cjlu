@@ -1,0 +1,277 @@
+/**
+ * 学院与专业 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  max-inline-size: var(--container-max);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 筛选栏 ========== */
+.filter-bar {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.filter-group {
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: 0;
+}
+
+.filter-group legend {
+  margin-block-end: var(--space-2);
+  padding: var(--space-0);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-btn {
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--fs-sm);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard),
+              color var(--duration-fast) var(--easing-standard),
+              border-color var(--duration-fast) var(--easing-standard);
+}
+
+.filter-btn:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.filter-btn:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
+}
+
+.search-field label {
+  display: block;
+  margin-block-end: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.search-field input {
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.search-field input:hover {
+  border-color: var(--color-text-muted);
+}
+
+.search-field input:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+  border-color: var(--color-accent);
+}
+
+.filter-disclaimer {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-warning);
+}
+
+.result-count {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* ========== 学院卡片 ========== */
+.college-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.college-card {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.college-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.college-name {
+  font-size: var(--fs-lg);
+}
+
+.college-cluster {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-accent);
+}
+
+.college-cluster span {
+  margin-inline-end: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.college-brief {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.college-brief.is-placeholder {
+  font-style: italic;
+}
+
+/* ========== 特色学科专业集群 ========== */
+.cluster-notice {
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border-inline-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.cluster-notice p {
+  margin: var(--space-0);
+  font-size: var(--fs-lg);
+  color: var(--color-primary);
+}
+
+.cluster-notice footer {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.cluster-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cluster-block {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cluster-block p {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* ========== 学位点与 ESI ========== */
+.degree-table {
+  margin-block-start: var(--space-4);
+}
+
+.degree-table caption {
+  margin-block-end: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.degree-table th,
+.degree-table td {
+  font-size: var(--fs-sm);
+}
+
+.degree-table td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.esi-note {
+  margin-block-start: var(--space-6);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.esi-note h3 {
+  margin-block-end: var(--space-3);
+  font-size: var(--fs-lg);
+}
+
+.esi-note .stat {
+  margin-block-end: var(--space-3);
+}
+
+.esi-caveat {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .filter-bar {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .college-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .college-grid,
+  .cluster-grid { grid-template-columns: minmax(0, 1fr); }
+  .degree-table { font-size: var(--fs-xs); }
+  .degree-table th,
+  .degree-table td { padding: var(--space-2); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .filter-btn,
+  .college-card { transition: none; }
+}

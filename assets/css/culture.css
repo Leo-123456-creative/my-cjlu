@@ -1,0 +1,262 @@
+/**
+ * 计量文化 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  max-inline-size: var(--container-max);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 开篇主张 ========== */
+.culture-claim {
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-surface);
+  border-inline-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.culture-claim p {
+  margin: var(--space-0);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.culture-claim footer {
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.culture-claim a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent);
+  font-weight: var(--fw-medium);
+}
+
+.culture-claim a:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.culture-source {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 逸夫计量博物馆 ========== */
+.museum-grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.museum-intro {
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+}
+
+.museum-source {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.museum-motto {
+  margin-block: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.museum-motto p {
+  margin: var(--space-0);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent);
+}
+
+.museum-motto footer {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.museum-facts {
+  border-block-start: var(--border-width-1) solid var(--color-border);
+}
+
+.museum-fact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-3);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.museum-fact-row dt {
+  flex: 0 0 calc(var(--space-12) + var(--space-4));
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.museum-fact-row dd {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.museum-figure {
+  margin: var(--space-0);
+}
+
+.museum-figure img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.museum-figure figcaption {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ========== 计量器物图鉴 ========== */
+.artifact-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.artifact-card {
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.artifact-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.artifact-figure {
+  margin: var(--space-0);
+  padding: var(--space-5);
+}
+
+.artifact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.artifact-svg {
+  inline-size: 60%;
+  max-inline-size: calc(var(--space-12) + var(--space-8));
+  block-size: auto;
+}
+
+.artifact-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+}
+
+.artifact-name {
+  font-size: var(--fs-md);
+  color: var(--color-primary);
+}
+
+.artifact-note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 计量命名路楼 ========== */
+.road-table {
+  margin-block-start: var(--space-4);
+}
+
+.road-table caption {
+  margin-block-end: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.road-table th,
+.road-table td {
+  font-size: var(--fs-sm);
+}
+
+.road-table tbody th {
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* ========== 结尾引导 ========== */
+.next-paragraph {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .museum-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .artifact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .culture-claim { padding: var(--space-6) var(--space-4); }
+  .culture-claim p { font-size: var(--fs-xl); }
+  .museum-fact-row dt { flex-basis: 100%; }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .artifact-card { transition: none; }
+}

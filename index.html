@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="index.html">
+  <title>首页 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="我的大学是面向考生、新生、在校生、校友与访客的非官方校情展示与校园导览站点，提供认识量大、计量文化、学院与专业、科研平台、校园生活等栏目入口。本站不代表学校官方立场，信息以学校官网与招生网为准。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/index.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="首页 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方校情展示与校园导览站点，提供认识量大、计量文化、学院与专业、科研平台、校园生活等栏目入口。信息以学校官网与招生网为准。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/utilities.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入；首页按 SITE_MAP 规则不显示 -->
+    <div id="site-breadcrumb"></div>
+
+    <!-- 首页内容由 home.js 渲染，数据统一来自 data.js -->
+    <!-- 1. Hero：校训主视觉（刻度/游标动效）与站点定位 -->
+    <section id="hero" class="home-section hero" aria-label="站点主视觉与校训"></section>
+
+    <!-- 2. 数字看量大：STATS 数据卡，待核项灰化且不填数字 -->
+    <section id="stats" class="home-section" aria-label="数字看量大"></section>
+
+    <!-- 3. 快捷入口：六宫格，分别指向六个栏目页 -->
+    <section id="quick-links" class="home-section" aria-label="快捷入口六宫格"></section>
+
+    <!-- 4. 计量文化横条：已核实主张与来源角标 -->
+    <section id="culture" class="home-section" aria-label="计量文化横条"></section>
+
+    <!-- 5. 新闻卡片：data.js 演示数据，带「演示数据」标识 -->
+    <section id="news" class="home-section" aria-label="新闻动态"></section>
+
+    <!-- 6. 校园风光带：自绘 SVG 缩略图，禁止使用官网图片 -->
+    <section id="campus-scenery" class="home-section" aria-label="校园风光带"></section>
+  </main>
+
+  <!-- 7. 页脚上方：官方站点跳转区，明确标注外部链接 -->
+  <section id="official-jump" class="official-jump container" aria-label="官方站点跳转区"></section>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from './assets/js/app.js';
+    import { initHome } from './assets/js/home.js';
+
+    // 首页无面包屑；activeKey 留空表示不高亮任何栏目
+    initPage({ activeKey: '', breadcrumb: [] });
+    initHome();
+  </script>
+</body>
+</html>

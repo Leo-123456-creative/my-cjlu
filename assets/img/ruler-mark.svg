@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 24" role="img" aria-label="刻度分隔线" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square">
+  <title>刻度分隔</title>
+  <!-- 基准线 -->
+  <line x1="0" y1="12" x2="640" y2="12" />
+  <!-- 长刻度：每 80px -->
+  <path d="M0 4V20 M80 4V20 M160 4V20 M240 4V20 M320 4V20 M400 4V20 M480 4V20 M560 4V20 M640 4V20" />
+  <!-- 中刻度：每 40px -->
+  <path d="M40 7V17 M120 7V17 M200 7V17 M280 7V17 M360 7V17 M440 7V17 M520 7V17 M600 7V17" />
+  <!-- 短刻度：每 20px -->
+  <path d="M20 9V15 M60 9V15 M100 9V15 M140 9V15 M180 9V15 M220 9V15 M260 9V15 M300 9V15 M340 9V15 M380 9V15 M420 9V15 M460 9V15 M500 9V15 M540 9V15 M580 9V15 M620 9V15" />
+</svg>

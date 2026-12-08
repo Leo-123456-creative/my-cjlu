@@ -1,0 +1,87 @@
+﻿【my-cjlu 网站 → GitHub Pages 上传说明】
+=================================================
+
+这个文件所在的文件夹（my-cjlu-gh-pages）就是「仓库根目录」。
+里面已经修好了三处会导致线上出问题的地方：
+  · 404 页在深层链接下不再白板（已补 <base>）
+  · 45 处 TODO-待核.example 占位域名已换成站点地址
+  · 已加 .nojekyll，GitHub 不会拿 Jekyll 去处理它
+
+不要把这个父文件夹（新建文件夹）整个拖上去，只上传 my-cjlu-gh-pages 里面的东西。
+-------------------------------------------------
+
+【方式 A · 网页上传】（最快，不用装任何软件）
+
+1. 浏览器打开 https://github.com/new
+2. Repository name 填：my-cjlu      ← 不要含 "pages" 这个词
+   ⚠ 仓库名请就用 my-cjlu。想换个名字也行，但必须同步改
+     404.html 第 8 行的 SITE_BASE = "/my-cjlu/"; 改成 "/你的仓库名/"
+     （不改的话，访问不存在的深层网址时 404 页会没样式）
+   Public 打勾 → 点 Create repository
+3. 进去后点 "uploading an existing file"
+4. 打开资源管理器，进入 my-cjlu-gh-pages 文件夹
+   按 Ctrl+A 全选里面的所有内容（注意：是全选里面的，不是在文件夹外面拖文件夹）
+   直接拖进网页的上传框
+5. 等右下角进度跑完 → Commit changes
+6. 回到仓库页 → Settings → 左侧 Pages
+   Source 选 "Deploy from a branch"
+   Branch 选 main，目录选 / (root) → Save
+7. 等 1~2 分钟，访问：
+      https://你的用户名.github.io/my-cjlu/
+
+注意：网页上传一次最多 100 个文件，这里是 75 个，一次就能传完。
+      但网页拖拽上传不支持隐藏文件，.nojekyll 可能传不上去。
+      如果传完后仓库里看不到 .nojekyll，用方式 B 或 C 补一个空文件即可
+      （或直接不管它，本地没下划线文件，影响很小）。
+
+-------------------------------------------------
+
+【方式 B · GitHub Desktop】（推荐，能保留 .nojekyll）
+
+1. 装 GitHub Desktop → File → Add local repository
+2. 选到 D:\新建文件夹\my-cjlu-gh-pages
+   它会提示这不是仓库 → 点 "create a repository"（Local path 保持这个目录）
+3. 右下角填 Summary（随便写，如 init site）→ Commit to main
+4. 顶部 Publish repository：取消 "Keep this code private"，名字填 my-cjlu → Publish
+5. 去网页 Settings → Pages 按上面的第 6 步开起来
+
+-------------------------------------------------
+
+【方式 C · 命令行】（装了 Git 就行）
+
+在 my-cjlu-gh-pages 文件夹里，地址栏输入 cmd 回车，然后：
+
+    git init -b main
+    git add -A
+    git commit -m "feat: 中国计量大学非官方校园导览站"
+    git remote add origin https://github.com/你的用户名/my-cjlu.git
+    git push -u origin main
+
+（remote 用 https 时，弹窗登录用 Personal Access Token 当密码，不是账号密码）
+
+-------------------------------------------------
+
+【上线后自检清单】
+
+[ ] https://你的用户名.github.io/my-cjlu/          首页能开、样式正常
+[ ] 点导航进任意子页                                 样式和导航都在
+[ ] 搜一个词，比如「计量」                          能出结果
+[ ] 随便输一个不存在的地址 .../my-cjlu/abc/def       能看到「此处超出量程」的 404 页
+                                                      （如果这里是白底黑字无样式，
+                                                       说明 .nojekyll 没传上去，
+                                                       或者你按方式 C 传的时候 404.html 没带上）
+
+-------------------------------------------------
+
+【还要改一处】
+
+assets/js/data.js 第 15 行：
+    email: 'your@email.com',
+页脚和联系页会显示这个占位邮箱，换成你自己的或删掉这行内容。
+
+【可选】
+
+· docs/ 文件夹会一起公开（里面有 PRD、CHANGELOG、345 处「待核」备注）。
+  学生作品展示其实是加分项；不想公开就直接删掉这个文件夹再上传。
+· 想换域名，回头在 Linux 侧重新跑：
+    ./build-deploy.sh "https://你的用户名.github.io/my-cjlu/" "my-cjlu"

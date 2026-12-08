@@ -1,0 +1,108 @@
+/**
+ * 404 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-10) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 错误提示与自绘仪表 ========== */
+.error-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.error-copy p {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+
+.error-figure {
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.meter-svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.meter-arc {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--focus-width);
+}
+
+.meter-tick {
+  stroke: var(--color-accent);
+  stroke-width: var(--focus-width);
+}
+
+.meter-needle {
+  stroke: var(--color-accent);
+  stroke-width: var(--focus-width);
+  stroke-linecap: round;
+}
+
+.meter-hub {
+  fill: var(--color-primary);
+}
+
+.meter-label {
+  fill: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+/* ========== 返回与搜索入口 ========== */
+.error-actions,
+.suggest-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .error-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .error-actions,
+  .suggest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .error-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .suggest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .error-figure { padding: var(--space-2); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .error-figure,
+  .error-actions .card { transition: none; }
+}

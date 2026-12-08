@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GitHub Pages 把 404.html 原样返回给任意深度的错误 URL（如 /repo/a/b/c），
+       相对路径会落到不存在的目录。这里补 <base>，保证样式与脚本始终从仓根加载。 -->
+  <script>
+    (function () {
+      var SITE_BASE = "/my-cjlu/"; // 用户站点（xxx.github.io 仓）请改成 "/"
+      var base = SITE_BASE || "/";
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <meta name="theme-color" content="#1E3A5F">
+  <title>页面未找到 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="访问的地址超出本站量程，页面未找到。可返回首页或使用全站搜索继续浏览。本站为非官方展示站点，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="404.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/404.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="页面未找到 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方站点的错误页：此处超出量程，可返回首页或进入全站搜索。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/utilities.css">
+  <link rel="stylesheet" href="assets/css/404.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航；面包屑按 SITE_MAP 不显示 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <header class="page-head">
+      <h1>此处超出量程</h1>
+      <p class="page-lead">你要找的页面没有落在本站的量程内。地址可能写错了，也可能尚未建成。</p>
+    </header>
+
+    <!-- 1. 计量主题提示与自绘仪表 SVG -->
+    <section id="error" class="page-section" aria-label="页面未找到提示"></section>
+
+    <!-- 2. 返回首页与站内搜索入口 -->
+    <section id="actions" class="page-section" aria-label="返回与搜索入口"></section>
+
+    <!-- 3. 常用栏目 -->
+    <section id="suggest" class="page-section" aria-label="常用栏目"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from './assets/js/app.js';
+    import { initNotFound } from './assets/js/404.js';
+
+    initPage({ activeKey: '', breadcrumb: [] });
+    initNotFound();
+  </script>
+</body>
+</html>

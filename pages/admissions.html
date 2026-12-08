@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>招生与报考 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="招生与报考栏目提供官方招生网入口、流程性报考问答与待核信息提示，不发布政策、计划与分数。本站为非官方展示站点，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="admissions.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/admissions.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="招生与报考 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方展示站点的报考指引，仅提供官方招生网入口与查询路径。信息以学校官网与招生网为准。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/admissions.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入：首页 › 招生与报考 -->
+    <div id="site-breadcrumb"></div>
+
+    <header class="page-head">
+      <h1>招生与报考</h1>
+      <p class="page-lead">本站不是招生平台。所有招生政策、计划、分数与选考要求，均以学校招生网公布为准。</p>
+    </header>
+
+    <!-- 1. 非官方提示条 -->
+    <section id="notice" class="page-section" aria-label="非官方招生提示"></section>
+
+    <!-- 2. 官方招生网大 CTA -->
+    <section id="official-cta" class="page-section" aria-label="官方招生网入口"></section>
+
+    <!-- 3. 报考 FAQ：六条流程性问答 -->
+    <section id="faq" class="page-section" aria-label="报考常见问题"></section>
+
+    <!-- 4. 分数、计划与选考要求：三块 TODO(待核) -->
+    <section id="pending" class="page-section" aria-label="待核招生信息"></section>
+
+    <!-- 5. 专业查询入口：跳学院与专业 -->
+    <section id="major-entry" class="page-section" aria-label="专业查询入口"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from '../assets/js/app.js';
+    import { initAdmissions } from '../assets/js/admissions.js';
+
+    initPage({
+      activeKey: 'colleges',
+      breadcrumb: [
+        { label: '首页', href: '../index.html' },
+        { label: '招生与报考' }
+      ]
+    });
+    initAdmissions();
+  </script>
+</body>
+</html>

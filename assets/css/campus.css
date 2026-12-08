@@ -1,0 +1,399 @@
+/**
+ * 校园导览 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 校园示意图 ========== */
+.map-layout {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.map-stage {
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.campus-map {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--color-primary);
+}
+
+.map-frame {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.map-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.map-zone {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+.map-zone-label {
+  fill: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.map-lake {
+  fill: var(--color-bg);
+  stroke: var(--color-primary);
+  stroke-width: 1;
+}
+
+.map-lake-label {
+  fill: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.map-footnote {
+  fill: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+}
+
+.map-hotspot {
+  cursor: pointer;
+}
+
+.map-hotspot circle {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  transition: fill var(--duration-fast) var(--easing-standard);
+}
+
+.map-hotspot text {
+  fill: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.map-hotspot:hover circle,
+.map-hotspot:focus circle {
+  stroke: var(--color-primary-deep);
+  stroke-width: 2;
+}
+
+.map-hotspot:focus-visible circle {
+  stroke: var(--color-primary-deep);
+  stroke-width: 2;
+}
+
+.map-hotspot.is-active circle {
+  fill: var(--color-accent);
+  stroke: var(--color-primary-deep);
+}
+
+.map-hotspot.is-active text {
+  fill: var(--color-surface);
+}
+
+.map-hint {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 地标详情侧栏 ========== */
+.landmark-panel {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.panel-hint {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+.landmark-detail h3 {
+  margin: var(--space-0);
+  font-size: var(--fs-lg);
+  color: var(--color-primary);
+}
+
+.detail-figure {
+  margin-block-start: var(--space-3);
+}
+
+.detail-figure img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.detail-figure figcaption {
+  margin-block-start: var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.detail-list {
+  margin-block-start: var(--space-4);
+  border-block-start: var(--border-width-1) solid var(--color-border);
+}
+
+.detail-list > div {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-3);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.detail-list dt {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.detail-list dd {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+}
+
+.detail-list dd.is-pending {
+  color: var(--color-text-muted);
+}
+
+.detail-source {
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+/* ========== 示意图说明与地标列表 ========== */
+.map-details {
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.map-details summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.map-details summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.map-details p {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+.landmark-list-title {
+  margin-block: var(--space-8) var(--space-3);
+  font-size: var(--fs-lg);
+  color: var(--color-primary);
+}
+
+.landmark-list {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.landmark-choice {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  inline-size: 100%;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+
+.landmark-choice:hover {
+  border-color: var(--color-accent);
+}
+
+.landmark-choice:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.landmark-choice[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.choice-index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-accent);
+}
+
+/* ========== 自摄照片 ========== */
+.photo-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.photo-card {
+  margin: var(--space-0);
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.photo-card img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.photo-card figcaption {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ========== 推荐路线 ========== */
+.route-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.route-card {
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-block-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.route-card h3 {
+  margin: var(--space-0);
+  font-size: var(--fs-xl);
+  color: var(--color-primary);
+}
+
+.route-caveat {
+  margin-block: var(--space-2) var(--space-5);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.route-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.route-step {
+  position: relative;
+  padding-inline-start: var(--space-7);
+}
+
+.route-step::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-2);
+  inline-size: var(--space-3);
+  block-size: var(--border-width-1);
+  background-color: var(--color-accent);
+}
+
+.route-step .card-static {
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.route-step .card-title {
+  font-size: var(--fs-md);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .landmark-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-list > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .map-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .campus-map { min-inline-size: 520px; }
+  .landmark-list { grid-template-columns: minmax(0, 1fr); }
+  .route-card { padding: var(--space-4); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .map-hotspot circle,
+  .landmark-choice { transition: none; }
+}

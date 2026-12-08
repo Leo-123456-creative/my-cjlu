@@ -1,0 +1,210 @@
+/**
+ * 科研与平台 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 三张重点卡 ========== */
+.research-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-block-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.research-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.research-index {
+  margin: var(--space-0);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-accent);
+}
+
+.research-text {
+  margin: var(--space-0);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  line-height: var(--lh-normal);
+}
+
+.research-source {
+  margin: var(--space-0);
+  margin-block-start: auto;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+.research-source a {
+  color: var(--color-accent);
+}
+
+.research-source a:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+/* ========== 来源表格 ========== */
+.source-details {
+  margin-block-start: var(--space-6);
+  font-size: var(--fs-sm);
+}
+
+.source-details summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.source-details summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.source-table {
+  inline-size: 100%;
+  margin-block-start: var(--space-4);
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.source-table caption {
+  margin-block-end: var(--space-2);
+  text-align: start;
+  color: var(--color-text-muted);
+}
+
+.source-table th,
+.source-table td {
+  padding: var(--space-3);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+  text-align: start;
+  vertical-align: top;
+  line-height: var(--lh-normal);
+}
+
+.source-table thead th {
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+}
+
+.source-table tbody th {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  color: var(--color-accent);
+}
+
+.source-caveat {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 代表性成果占位 ========== */
+.achievement-placeholder {
+  margin: var(--space-0);
+  padding: var(--space-8) var(--space-5);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) dashed var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.achievement-placeholder p {
+  margin: var(--space-0);
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.achievement-placeholder footer {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 集群交叉链接 ========== */
+.cluster-notice {
+  margin: var(--space-0) var(--space-0) var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface);
+  border-inline-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.cluster-notice p {
+  margin: var(--space-0);
+  font-size: var(--fs-md);
+  color: var(--color-primary);
+}
+
+.cluster-notice footer {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.cluster-link-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .research-grid,
+  .cluster-link-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .research-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .research-card { padding: var(--space-4); }
+  .achievement-placeholder { padding: var(--space-6) var(--space-4); }
+  .source-table th, .source-table td { padding: var(--space-2); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .research-card { transition: none; }
+}

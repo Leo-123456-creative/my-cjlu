@@ -1,0 +1,47 @@
+/**
+ * 工具类：只保留必要的间距 / 排版 / 显隐，禁止泛滥。
+ * 所有值引用 tokens.css 变量。
+ */
+
+/* 显隐 */
+.u-hidden {
+  display: none !important;
+}
+
+.u-visually-hidden {
+  position: absolute;
+  width: var(--space-1);
+  height: var(--space-1);
+  padding: var(--space-0);
+  margin: calc(var(--space-1) * -1);
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: var(--space-0);
+}
+
+/* 仅桌面显示 / 仅移动显示 */
+.u-desktop-only { display: revert; }
+.u-mobile-only { display: none; }
+
+@media (max-width: 640px) {
+  .u-desktop-only { display: none; }
+  .u-mobile-only { display: revert; }
+}
+
+/* 排版 */
+.u-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-text-muted { color: var(--color-text-muted); }
+.u-text-center { text-align: center; }
+
+/* 常用间距：仅保留高频四档 */
+.u-mt-4 { margin-block-start: var(--space-4); }
+.u-mt-6 { margin-block-start: var(--space-6); }
+.u-mt-8 { margin-block-start: var(--space-8); }
+.u-mb-4 { margin-block-end: var(--space-4); }
+.u-mb-6 { margin-block-end: var(--space-6); }
+.u-mb-8 { margin-block-end: var(--space-8); }

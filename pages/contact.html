@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>关于本站 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="关于本站栏目说明建站目的、完整非官方免责声明、数据与素材来源致谢、反馈入口及素材授权规则。本站为非官方展示站点，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/contact.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="关于本站 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方学生作品的建站说明、免责声明、来源致谢与反馈入口。信息以学校官网与招生网为准。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/contact.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入：首页 › 关于本站 -->
+    <div id="site-breadcrumb"></div>
+
+    <header class="page-head">
+      <h1>关于本站</h1>
+      <p class="page-lead">这里说明本站是谁做的、数据从哪里来、素材如何使用，以及怎样联系作者。</p>
+    </header>
+
+    <!-- 1. 建站说明 -->
+    <section id="intro" class="page-section" aria-label="建站说明"></section>
+
+    <!-- 2. 完整非官方免责声明 -->
+    <section id="disclaimer" class="page-section" aria-label="非官方免责声明"></section>
+
+    <!-- 3. 数据与素材来源致谢 -->
+    <section id="sources" class="page-section" aria-label="数据与素材来源致谢"></section>
+
+    <!-- 4. 反馈入口 -->
+    <section id="feedback" class="page-section" aria-label="反馈入口"></section>
+
+    <!-- 5. 素材授权说明 -->
+    <section id="license" class="page-section" aria-label="素材授权说明"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from '../assets/js/app.js';
+    import { initContact } from '../assets/js/contact.js';
+
+    initPage({
+      activeKey: 'news',
+      breadcrumb: [
+        { label: '首页', href: '../index.html' },
+        { label: '关于本站' }
+      ]
+    });
+    initContact();
+  </script>
+</body>
+</html>

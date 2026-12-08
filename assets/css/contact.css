@@ -1,0 +1,211 @@
+/**
+ * 关于本站 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 建站说明 ========== */
+.contact-intro p {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+
+.contact-intro code {
+  font-size: var(--fs-xs);
+  color: var(--color-accent);
+}
+
+.contact-official {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.contact-official a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  word-break: break-all;
+}
+
+/* ========== 免责声明 ========== */
+.disclaimer-block {
+  margin: var(--space-0);
+  padding: var(--space-6);
+  background-color: var(--color-bg);
+  border-inline-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.disclaimer-block p {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+
+.disclaimer-block footer {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.contact-note {
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 来源致谢 ========== */
+.source-layout {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.source-block {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.source-block h3 {
+  margin: var(--space-0);
+  font-size: var(--fs-lg);
+}
+
+.source-block p {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.source-list {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+}
+
+.source-list li {
+  padding-block: var(--space-1);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  word-break: break-all;
+}
+
+.source-list code {
+  font-size: var(--fs-xs);
+  color: var(--color-accent);
+}
+
+/* ========== 反馈入口 ========== */
+.contact-address {
+  font-style: normal;
+}
+
+.contact-address dl {
+  margin: var(--space-0);
+  border-block-start: var(--border-width-1) solid var(--color-border);
+}
+
+.contact-address dl > div {
+  display: grid;
+  gap: var(--space-1);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-3);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.contact-address dt {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.contact-address dd {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  word-break: break-all;
+}
+
+.contact-address dd.is-pending {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 授权说明 ========== */
+.license-details {
+  margin: var(--space-0);
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+}
+
+.license-details summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.license-details summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.license-details ul {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.license-details li {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .source-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-address dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .source-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .disclaimer-block { padding: var(--space-8); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .source-block,
+  .disclaimer-block { padding: var(--space-4); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .source-block { transition: none; }
+}

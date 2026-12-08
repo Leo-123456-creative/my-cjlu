@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>科研与平台 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="科研与平台栏目展示已核实的科研平台、重大科技基础设施培育建设与标准化教育奖信息，并提供代表性成果占位。本站为非官方展示站点，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/research.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="科研与平台 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方校情展示站点，科研条目逐字取自已核实事实卡并标注来源。信息以学校官网与招生网为准。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入：首页 › 科研与平台 -->
+    <div id="site-breadcrumb"></div>
+
+    <header class="page-head">
+      <h1>科研与平台</h1>
+      <p class="page-lead">以下条目逐字取自已核实事实卡并标注来源；未取得稿源的内容一律占位，不作推测。</p>
+    </header>
+
+    <!-- 1. 三张重点卡：科研平台、大装置培育建设、标准化教育奖 -->
+    <section id="highlights" class="page-section" aria-label="重点科研条目"></section>
+
+    <!-- 2. 代表性成果占位：TODO(待核，需官方稿源) -->
+    <section id="achievements" class="page-section" aria-label="代表性成果"></section>
+
+    <!-- 3. 大仪器 / 大质量交叉链接 -->
+    <section id="cluster-links" class="page-section" aria-label="学科集群交叉链接"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from '../assets/js/app.js';
+    import { initResearch } from '../assets/js/research.js';
+
+    initPage({
+      activeKey: 'research',
+      breadcrumb: [
+        { label: '首页', href: '../index.html' },
+        { label: '科研与平台' }
+      ]
+    });
+    initResearch();
+  </script>
+</body>
+</html>

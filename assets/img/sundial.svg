@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="日晷同心圆" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+  <title>日晷</title>
+  <!-- 同心圆：外圈到内圈 -->
+  <circle cx="60" cy="60" r="52" />
+  <circle cx="60" cy="60" r="40" />
+  <circle cx="60" cy="60" r="28" />
+  <circle cx="60" cy="60" r="16" />
+  <!-- 十二时辰刻度 -->
+  <g>
+    <line x1="60" y1="8" x2="60" y2="18" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(30 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(60 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="18" transform="rotate(90 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(120 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(150 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="18" transform="rotate(180 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(210 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(240 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="18" transform="rotate(270 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(300 60 60)" />
+    <line x1="60" y1="8" x2="60" y2="14" transform="rotate(330 60 60)" />
+  </g>
+  <!-- 晷针投影 -->
+  <path d="M60 60 L78 32 L60 44 Z" fill="currentColor" stroke="none" opacity="0.7" />
+  <line x1="60" y1="60" x2="60" y2="32" />
+  <circle cx="60" cy="60" r="3" fill="currentColor" stroke="none" />
+</svg>

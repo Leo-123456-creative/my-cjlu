@@ -1,0 +1,148 @@
+/**
+ * 校园生活 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 板块内容 ========== */
+.life-content {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.life-body p {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+}
+
+.life-deco {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  block-size: auto;
+  margin-block-start: var(--space-4);
+}
+
+.deco-base,
+.deco-tick {
+  stroke: var(--color-accent);
+  stroke-width: var(--border-width-1);
+}
+
+.deco-tick { stroke: var(--color-primary); }
+
+/* ========== 待核事实列表 ========== */
+.life-facts {
+  margin: var(--space-0);
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.life-facts > div {
+  display: grid;
+  gap: var(--space-1);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-2);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.life-facts > div:last-child { border-block-end: 0; }
+
+.life-facts dt {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.life-facts dd {
+  margin: var(--space-0);
+  font-size: var(--fs-xs);
+}
+
+.life-facts dd.is-pending {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ========== 秋景照片与说明 ========== */
+.life-figure {
+  margin-block-start: var(--space-5);
+}
+
+.life-figure img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.life-figure figcaption {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.life-source {
+  margin-block-start: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.life-source summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.life-source summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.life-source p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .life-content { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .life-content { gap: var(--space-8); }
+  .life-facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .life-facts { padding: var(--space-3); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .life-deco { transition: none; }
+}

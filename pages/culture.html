@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>计量文化 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="计量文化栏目介绍计量文化符号、逸夫计量博物馆与校园计量命名路楼，配本站自绘图形与自摄照片。本站为非官方展示站点，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="culture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/culture.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="计量文化 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方校情展示站点，介绍计量文化符号与计量博物馆。信息以学校官网与招生网为准。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/culture.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入：首页 › 计量文化 -->
+    <div id="site-breadcrumb"></div>
+
+    <header class="page-head">
+      <h1>计量文化</h1>
+      <p class="page-lead">以下内容均取自已核实事实卡并标注来源；未经核实的内容明确标注，不作推测。</p>
+    </header>
+
+    <!-- 1. 开篇主张 + 官方来源外链 -->
+    <section id="intro" class="page-section" aria-label="计量文化开篇"></section>
+
+    <!-- 2. 逸夫计量博物馆 + 自摄照片 -->
+    <section id="museum" class="page-section" aria-label="逸夫计量博物馆"></section>
+
+    <!-- 3. 计量器物图鉴：八项自绘 SVG 占位 -->
+    <section id="artifacts" class="page-section" aria-label="计量器物图鉴"></section>
+
+    <!-- 4. 计量命名路楼清单 -->
+    <section id="named-roads" class="page-section" aria-label="计量命名路楼"></section>
+
+    <!-- 5. 结尾引导到校园导览 -->
+    <section id="next" class="page-section" aria-label="继续浏览"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from '../assets/js/app.js';
+    import { initCulture } from '../assets/js/culture.js';
+
+    initPage({
+      activeKey: 'culture',
+      breadcrumb: [
+        { label: '首页', href: '../index.html' },
+        { label: '计量文化' }
+      ]
+    });
+    initCulture();
+  </script>
+</body>
+</html>

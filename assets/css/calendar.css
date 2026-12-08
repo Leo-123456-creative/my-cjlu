@@ -1,0 +1,198 @@
+/**
+ * 校历与日历 · 页面级样式。
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量。
+ * 响应式断点：640 / 768 / 1024（与 tokens.css 注释一致）。
+ */
+
+/* ========== 页面抬头与区块 ========== */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.page-lead {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.page-section {
+  padding-block: var(--space-10);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+/* ========== 顶部提示与自绘刻度 ========== */
+.calendar-notice {
+  margin: var(--space-0);
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+  border-inline-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.calendar-notice p {
+  margin: var(--space-0);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.calendar-notice footer {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.scale-deco {
+  inline-size: 100%;
+  max-inline-size: 480px;
+  block-size: auto;
+  margin-block-start: var(--space-5);
+}
+
+.scale-base,
+.scale-tick {
+  stroke: var(--color-accent);
+  stroke-width: var(--border-width-1);
+}
+
+.scale-tick { stroke: var(--color-primary); }
+
+/* ========== 时间轴 ========== */
+.stage-list {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding-inline-start: var(--space-7);
+}
+
+.stage-list::before {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-block-end: var(--space-3);
+  inset-inline-start: var(--space-3);
+  inline-size: var(--border-width-1);
+  background-color: var(--color-border);
+}
+
+.stage-item {
+  position: relative;
+}
+
+.stage-item::before {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--space-6);
+  inset-inline-start: calc(var(--space-7) * -1 + var(--space-3) - var(--space-1));
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+}
+
+.stage-card {
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stage-index {
+  margin: var(--space-0);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-accent);
+}
+
+.stage-title {
+  margin-block: var(--space-2);
+  font-size: var(--fs-lg);
+}
+
+.stage-desc,
+.agenda-desc {
+  margin: var(--space-0);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+/* ========== 待核字段 ========== */
+.calendar-facts {
+  margin: var(--space-4) var(--space-0) var(--space-0);
+  border-block-start: var(--border-width-1) solid var(--color-border);
+}
+
+.calendar-facts > div {
+  display: grid;
+  gap: var(--space-1);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-2);
+  border-block-end: var(--border-width-1) solid var(--color-border);
+}
+
+.calendar-facts dt {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.calendar-facts dd {
+  margin: var(--space-0);
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+}
+
+.calendar-facts dd.is-pending { color: var(--color-text-muted); }
+
+/* ========== 日程卡片 ========== */
+.agenda-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.agenda-card {
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-block-start: var(--focus-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  height: 100%;
+}
+
+.agenda-card h3 {
+  margin: var(--space-0);
+  font-size: var(--fs-lg);
+}
+
+.calendar-links {
+  margin-block-start: var(--space-5);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (min-width: 768px) {
+  .agenda-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calendar-facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ========== 响应式：1024px 桌面 ========== */
+@media (min-width: 1024px) {
+  .agenda-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ========== 响应式：640px 移动端 ========== */
+@media (max-width: 640px) {
+  .page-section { padding-block: var(--space-8); }
+  .stage-card,
+  .agenda-card { padding: var(--space-4); }
+}
+
+/* ========== 减少动效 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .stage-card,
+  .agenda-card { transition: none; }
+}

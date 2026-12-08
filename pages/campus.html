@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>校园导览 | 我的大学 · 中国计量大学</title>
+  <meta name="description" content="校园导览栏目提供自绘校园示意图、可聚焦地标热点、本站作者自摄照片与半日游及一日游示意路线。本站为非官方展示站点，信息以学校官网与招生网为准。">
+  <!-- TODO(待核)：canonical 暂用本站相对路径，部署后替换为正式域名的绝对地址 -->
+  <link rel="canonical" href="campus.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://USERNAME.github.io/my-cjlu/campus.html">
+  <!-- TODO(待核)：og:url 域名占位，部署后替换为真实域名与绝对路径 -->
+  <meta property="og:site_name" content="我的大学 · 中国计量大学">
+  <meta property="og:title" content="校园导览 | 我的大学 · 中国计量大学">
+  <meta property="og:description" content="非官方校园导览，含自绘示意图、地标热点与自摄照片。信息以学校官网与招生网为准。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/my-cjlu/#organization",
+        "name": "我的大学 · 中国计量大学（非官方学生作品）",
+        "description": "本站为学生/校友制作的非官方展示站点，不代表中国计量大学官方立场。"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://USERNAME.github.io/my-cjlu/#website",
+        "name": "我的大学 · 中国计量大学",
+        "description": "非官方校情展示与校园导览站点，信息以学校官网与招生网为准。",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://USERNAME.github.io/my-cjlu/#organization" }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/utilities.css">
+  <link rel="stylesheet" href="../assets/css/campus.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <!-- header / nav 由 components.js 注入，本页不重复书写导航 -->
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main-content" class="container">
+    <!-- 面包屑由 components.js 注入：首页 › 校园导览 -->
+    <div id="site-breadcrumb"></div>
+
+    <header class="page-head">
+      <h1>校园导览</h1>
+      <p class="page-lead">地图为本站自绘示意，不追求真实比例与方位；地标分区与介绍沿用数据层占位，待核。</p>
+    </header>
+
+    <!-- 1. 自绘示意图 + 可聚焦热点 + 侧栏地标卡 + 地标列表 -->
+    <section id="map" class="page-section" aria-label="校园示意图与地标热点"></section>
+
+    <!-- 2. 六张自摄照片：五张按地标匹配，一张校园秋景 -->
+    <section id="photos" class="page-section" aria-label="校园自摄照片"></section>
+
+    <!-- 3. 半日游 / 一日游示意路线 -->
+    <section id="routes" class="page-section" aria-label="推荐游览路线"></section>
+  </main>
+
+  <!-- footer 由 components.js 注入，含固定非官方声明 -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from '../assets/js/app.js';
+    import { initCampus } from '../assets/js/campus.js';
+
+    initPage({
+      activeKey: 'campus',
+      breadcrumb: [
+        { label: '首页', href: '../index.html' },
+        { label: '校园导览' }
+      ]
+    });
+    initCampus();
+  </script>
+</body>
+</html>

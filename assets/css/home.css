@@ -1,0 +1,573 @@
+/**
+ * 首页样式 · 度量母题（刻度 / 基准 / 方圆 / 权衡）
+ * 所有颜色、字号、间距、圆角、阴影、动效均引用 tokens.css 变量；
+ * 断点沿用 640 / 768 / 1024，不写死十六进制色值。
+ */
+
+.home-section {
+  margin-block-start: var(--space-12);
+}
+
+/* ========== 1. Hero ========== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-10);
+  background-color: var(--color-primary-deep);
+  color: var(--color-bg);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* 细刻度线：1px 基准网格，低对比 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-0);
+  background-image: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 40px);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* 日晷同心圆：本地 SVG，低对比；currentColor 在图片中为黑色，反相后适配深底 */
+.hero-bg {
+  position: absolute;
+  inset-block: var(--space-0);
+  inset-inline-end: calc(var(--space-10) * -1);
+  inline-size: 58%;
+  background: url("../img/sundial.svg") no-repeat center / contain;
+  filter: invert(1);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.hero-content {
+  min-inline-size: var(--space-0);
+  max-inline-size: 46rem;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-bg);
+}
+
+.hero-badge {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-primary-deep);
+  background-color: var(--color-accent-bright);
+  border-radius: var(--radius-full);
+}
+
+.hero-abbr {
+  font-size: var(--fs-xs);
+  opacity: 0.85;
+}
+
+.hero-title {
+  margin-block: var(--space-4) var(--space-3);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  color: var(--color-bg);
+  overflow-wrap: break-word;
+}
+
+.hero-subtitle {
+  max-inline-size: 34rem;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--color-bg);
+}
+
+.hero-source {
+  margin-block-start: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--color-bg);
+}
+
+.hero-source a,
+.culture-more,
+.source-badge a,
+.official-jump-links a,
+.landmark-link:hover .landmark-name {
+  color: var(--color-accent);
+}
+
+/* 深底上 accent 原色仅 2.93:1，链接与强调文字统一用亮版 4.77:1 */
+.hero-source a,
+.hero-actions .btn-secondary {
+  color: var(--color-accent-bright);
+}
+
+.hero-source a {
+  text-decoration-thickness: var(--border-width-1);
+  text-underline-offset: var(--space-1);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  border: var(--border-width-1) solid var(--color-accent-bright);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--easing-standard),
+              color var(--duration-fast) var(--easing-standard);
+}
+
+.btn .icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.btn-primary {
+  background-color: var(--color-accent-bright);
+  color: var(--color-primary-deep);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-bg);
+  color: var(--color-primary-deep);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn:active {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* 游标卡尺式刻度条：--progress 由 home.js 写入，游标沿基准线移动 */
+.hero-scale {
+  --progress: 0;
+  inline-size: var(--space-12);
+  min-inline-size: var(--space-12);
+  font-size: var(--fs-xs);
+  color: var(--color-bg);
+}
+
+.hero-scale-label,
+.hero-scale-end {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-scale-track {
+  position: relative;
+  block-size: var(--space-6);
+  margin-block: var(--space-2);
+  border-block-end: var(--border-width-1) solid var(--color-accent-bright);
+}
+
+.hero-scale-ticks {
+  position: absolute;
+  inset: var(--space-0);
+  background-image: repeating-linear-gradient(90deg, var(--color-accent-bright) 0 1px, transparent 1px var(--space-2));
+  opacity: 0.6;
+}
+
+.hero-vernier {
+  position: absolute;
+  inset-block-start: var(--space-0);
+  inset-inline-start: calc(var(--progress) * 100%);
+  inline-size: var(--border-width-1);
+  block-size: var(--space-6);
+  background-color: var(--color-accent-bright);
+  transform: translateX(-50%);
+  transition: inset-inline-start var(--duration-fast) linear;
+}
+
+.hero-scale.is-static .hero-vernier {
+  inset-inline-start: var(--space-0);
+  transition: none;
+}
+
+/* ========== 2. 数字看板 ========== */
+.stats-grid,
+.quick-grid,
+.news-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-wrap {
+  position: relative;
+  min-inline-size: var(--space-0);
+  block-size: 100%;
+}
+
+.stat-badge {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  z-index: var(--z-content);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-warning);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-warning);
+  border-radius: var(--radius-full);
+}
+
+/* ========== 3. 六宫格 ========== */
+.quick-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ========== 4. 计量文化横条 ========== */
+.culture-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-5);
+  margin-block-start: var(--space-10);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.culture-ruler {
+  inline-size: var(--space-12);
+  block-size: var(--space-6);
+  color: var(--color-accent);
+  object-fit: contain;
+}
+
+html[data-theme="dark"] .culture-ruler {
+  filter: invert(1);
+}
+
+.culture-claim {
+  margin: var(--space-0);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+  line-height: var(--lh-normal);
+}
+
+.culture-more,
+.source-badge a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.culture-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+}
+
+.culture-more .icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.culture-more:hover,
+.source-badge a:hover {
+  text-decoration: underline;
+}
+
+.source-badge {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ========== 5. 新闻动态 ========== */
+.news-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ========== 6. 校园风光带 ========== */
+.scenery-track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding-block-end: var(--space-3);
+  scroll-snap-type: x mandatory;
+}
+
+.landmark-card {
+  flex: 0 0 calc((100% - var(--space-8)) / 3);
+  min-inline-size: var(--space-0);
+  scroll-snap-align: start;
+}
+
+.landmark-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  block-size: 100%;
+  padding: var(--space-3);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--easing-standard),
+              box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.landmark-link:hover,
+.landmark-link:active {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 照片与自绘 SVG 统一 16:9 画框；照片用 cover 裁切，保持所有卡片等高不变形 */
+.landmark-thumb {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.landmark-photo {
+  object-position: center;
+}
+
+/* 风光带标题旁的素材来源小字 */
+.scenery-photo-note {
+  margin-block-start: var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.landmark-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.landmark-desc {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 7. 页脚上方的官方跳转区 ========== */
+.official-jump {
+  margin-block-start: var(--space-12);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-surface);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.official-jump-title {
+  margin: var(--space-0);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.official-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-block-start: var(--space-3);
+}
+
+.official-jump-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.official-jump-links a:hover {
+  text-decoration: underline;
+}
+
+.official-jump-links .icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.official-jump-note {
+  margin-block: var(--space-3) var(--space-0);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== 键盘焦点：首页所有可点击卡片与链接 ========== */
+.btn:focus-visible,
+.hero-source a:focus-visible,
+.culture-more:focus-visible,
+.source-badge a:focus-visible,
+.landmark-link:focus-visible,
+.official-jump-links a:focus-visible,
+.scenery-track:focus-visible {
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+.hero .btn:focus-visible {
+  outline-color: var(--color-bg);
+}
+
+/* ========== 响应式：768px 平板 ========== */
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .hero-inner {
+    gap: var(--space-6);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landmark-card {
+    flex-basis: calc((100% - var(--space-4)) / 2);
+  }
+
+  .culture-strip {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/* ========== 响应式：640px 手机，保证 375px 不溢出 ========== */
+@media (max-width: 640px) {
+  .home-section {
+    margin-block-start: var(--space-10);
+  }
+
+  .hero {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .hero-bg {
+    inline-size: 100%;
+    inset-inline-end: calc(var(--space-4) * -1);
+    opacity: 0.1;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-scale {
+    inline-size: 100%;
+    min-inline-size: var(--space-0);
+  }
+
+  .btn {
+    inline-size: 100%;
+  }
+
+  .stats-grid,
+  .quick-grid,
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .news-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .culture-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .culture-ruler {
+    inline-size: var(--space-10);
+  }
+
+  .source-badge {
+    white-space: normal;
+  }
+
+  .landmark-card {
+    flex-basis: 82%;
+  }
+
+  .official-jump {
+    padding: var(--space-4);
+  }
+
+  .official-jump-links {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* ========== 1024px 桌面：维持三栏密度 ========== */
+@media (min-width: 1024px) {
+  .hero-title {
+    max-inline-size: 34rem;
+  }
+}
+
+/* ========== 减少动效：CSS 过渡全部关闭，JS 刻度静止 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .hero-vernier,
+  .landmark-link {
+    transition: none;
+  }
+
+  .scenery-track {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,118 @@
+/**
+ * 设计令牌 · 度量（刻度 / 基准 / 方圆 / 权衡）
+ * 全站所有颜色、字号、间距、圆角、阴影、层级与动效只允许在此定义。
+ * 页面与其他样式表一律通过 var() 引用，禁止写死十六进制色值。
+ *
+ * 断点说明（媒体查询请直接使用以下数值，CSS 变量不可用于媒体查询条件）：
+ *   640px  小屏（手机横屏 / 大屏手机）
+ *   768px  平板
+ *   1024px 桌面
+ *   1280px 宽屏
+ */
+
+:root {
+  /* ========== 颜色：浅色主题（默认） ========== */
+  --color-primary: #1E3A5F;        /* 计量蓝：导航、标题、深色区块 */
+  --color-primary-deep: #122440;   /* 深靛青：深色背景、反白文字底 */
+  --color-accent: #8B6508;         /* 标准金（加深版）：刻度、数据高光、可点击文字 */
+  --color-accent-bright: #B8860B;  /* 标准金（亮版）：仅装饰线条与大字号，不作正文色 */
+  --color-bg: #FAFAF7;             /* 纸白：页面底色 */
+  --color-surface: #FFFFFF;        /* 卡片与浮层表面 */
+  --color-text: #1A1F26;           /* 墨灰：正文 */
+  --color-text-muted: #5A6472;     /* 次级文字 */
+  --color-border: #D8DEE6;         /* 1px 基准网格线、描边 */
+  --color-success: #1B7A5A;        /* 成功态 */
+  --color-warning: #A8620A;        /* 警示态、待核标记 */
+
+  /* ========== 字体：系统字体栈，不加载外部字体文件 ========== */
+  --font-sans: "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace; /* 数字与数据展示用等宽感 */
+
+  /* ========== 字号阶梯 ========== */
+  --fs-xs: 0.75rem;    /* 12px 辅助文字 */
+  --fs-sm: 0.875rem;   /* 14px 次级文字 */
+  --fs-md: 1rem;       /* 16px 正文 */
+  --fs-lg: 1.125rem;   /* 18px 小标题 */
+  --fs-xl: 1.25rem;    /* 20px 栏目标题 */
+  --fs-2xl: 1.5rem;    /* 24px 区块标题 */
+  --fs-3xl: clamp(2rem, 4vw, 3rem); /* 32px→48px 响应式主标题 */
+
+  /* ========== 行高与字重 ========== */
+  --lh-tight: 1.25;
+  --lh-normal: 1.6;
+  --lh-relaxed: 1.8;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ========== 间距：4px 基准 ========== */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+
+  /* ========== 布局 ========== */
+  --container-max: 1200px;
+  --border-width-1: 1px;     /* 基准网格线宽度 */
+  --focus-width: 2px;        /* 焦点环宽度 */
+
+  /* ========== 圆角 ========== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* ========== 阴影：克制使用，不堆叠 ========== */
+  --shadow-sm: 0 1px 2px rgba(18, 36, 64, 0.08);
+  --shadow-md: 0 2px 8px rgba(18, 36, 64, 0.12);
+  --shadow-lg: 0 8px 24px rgba(18, 36, 64, 0.16);
+
+  /* ========== 层级 ========== */
+  --z-base: 0;
+  --z-content: 10;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ========== 动效 ========== */
+  --duration-fast: 120ms;
+  --duration-normal: 240ms;
+  --duration-slow: 400ms;
+  --easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --easing-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/**
+ * 暗色主题覆盖：挂在 html 上，即 <html data-theme="dark">。
+ * 明度反转时保持"计量蓝 + 标准金"的身份，文字对比度仍满足正文 4.5:1。
+ */
+html[data-theme="dark"] {
+  --color-primary: #8AB4E8;
+  --color-primary-deep: #0D1A2B;
+  --color-accent: #E3BC5A;
+  --color-accent-bright: #F2D98B;
+  --color-bg: #101821;
+  --color-surface: #182430;
+  --color-text: #E8EDF3;
+  --color-text-muted: #A8B4C2;
+  --color-border: #2E3D4E;
+  --color-success: #5CCFA6;
+  --color-warning: #EAA94B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
